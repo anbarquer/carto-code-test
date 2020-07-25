@@ -1,3 +1,5 @@
+![CI](https://github.com/anbarquer/carto-code-test/workflows/CI/badge.svg)
+
 # CARTO Back-end Engineer Technical Test
 
  * Free software: MIT license
@@ -16,6 +18,6 @@
 
 ## License
 
-This project is licensed under the MIT license - see the [LICENSE.md](LICENSE.md) file for details.
+This project is licensed under the MIT license - see the [LICENSE](LICENSE) file for details.
 
 
