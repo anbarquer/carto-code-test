@@ -2,30 +2,22 @@
 # Copyright CARTO
 # Licence MIT
 
+
 .PHONY: help \
-	debug \
-	docker-build \
-	docker-run \
-	lint \
-	test \
-	coverage \
-	dependencies
+		debug \
+		docker-build \
+		docker-run \
+		lint \
+		test \
+		coverage \
+		dependencies
+
 
 .EXPORT_ALL_VARIABLES:
-SHELL := /bin/bash
+SHELL 			:= /bin/bash
 UNAME           := $(shell uname -s)
 
 
-define BROWSER_PYSCRIPT
-import os, webbrowser, sys
-
-try:
-	from urllib import pathname2url
-except:
-	from urllib.request import pathname2url
-
-webbrowser.open("file://" + pathname2url(os.path.abspath(sys.argv[1])))
-endef
 define PRINT_HELP_PYSCRIPT
 import re, sys
 
@@ -36,24 +28,35 @@ for line in sys.stdin:
 		print("* %-20s %s" % (target, help))
 endef
 
-BROWSER := python3 -c "$$BROWSER_PYSCRIPT"
-
-# Targets
 
 help:  ## Display help message
 	@python -c "$$PRINT_HELP_PYSCRIPT" < $(MAKEFILE_LIST)
+
 debug: ## Debug Makefile itself
 	@echo ${UNAME}
-docker-build:  ## Build Docker image
-	@echo "Build docker image"
+
+dockerize:  ## Build Docker image
+	@docker build -t carto_code_test .
+
 docker-run: ## Run Docker image in localhost
-	@echo "Run docker image"
+	@echo "Service running"
+
 lint: ## Check code style
-	@echo "Linter"
+	@source bin/activate; \
+	flake8 carto_code_test tests; \
+
 test: ## Run tests with
-	@echo "Test"
+	@source bin/activate; \
+	py.test ./tests; \
+
 coverage: ## Run code coverage
-	@echo "Coverage"
+	@source bin/activate; \
+	coverage run --source=./carto_code_test --omit=*/site-packages/* --branch -m pytest ./tests; \
+	coverage report -m; \
+
 dependencies: ## Install dependencies
-	@echo "Install dependencies"
+	@python3 -m venv . ; \
+	source bin/activate; \
+	python3 -m pip install --upgrade pip; \
+	pip install -r requirements.txt; \
 
