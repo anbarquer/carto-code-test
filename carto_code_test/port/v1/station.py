@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 
+from functools import lru_cache
 from typing import Dict, Union, List
 
 from requests import Session, Response
 
-from carto_code_test.port.v1.exception import CARTORequestException
-from carto_code_test.port.v1.filters import add_filters
-from carto_code_test.port.v1.queries import QUERIES
+from carto_code_test.port.v1.util.exception import CARTORequestException
+from carto_code_test.port.v1.util.filters import add_filters
+from carto_code_test.port.v1.util.queries import QUERIES
 
 # Stations expected return data type
 StatsRow = Dict[str, Union[str, float]]
@@ -18,6 +19,7 @@ class StationPort(object):
     def __init__(self) -> None:
         self._session = Session()
 
+    @lru_cache
     def _get_data(self, url: str) -> Dict:
         """
             Make a GET request to the given url. If the response status code != 200 then
@@ -26,8 +28,8 @@ class StationPort(object):
         """
         response_data: Response = self._session.get(url=url)
 
-        if response_data.status_code != 200:
-            raise CARTORequestException(f'{response_data.status_code}\tURL: {url}')
+        if response_data.status_code == 400:
+            raise CARTORequestException(''.join(response_data.json().get('error')))
 
         return response_data.json()
 

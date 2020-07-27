@@ -2,14 +2,13 @@
 
 from flask import Blueprint, Response
 
-status_blueprint: Blueprint = Blueprint('status', __name__)
+health_blueprint: Blueprint = Blueprint('health', __name__)
 
 
-@status_blueprint.route('/v1/status', methods=['GET'])
+@health_blueprint.route('/v1/station/health', methods=['GET'])
 def service_ready():
     """
-        API health check endpoint
-
+        Manages /v1/station/health endpoint logic
         If the service is up and ready then it will return a 200 OK response
     """
 

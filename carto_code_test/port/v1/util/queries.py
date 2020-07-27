@@ -50,7 +50,7 @@ _TIMESERIES: str = '''
     order by measurements.station_id, ts
 '''
 
-# Public dictionary with all the required endopoint calls
+# Public dictionary with all the required endpoint calls
 QUERIES: Dict[str, str] = {
     'spatial': _BASE_URL + _SPATIAL,
     'series': _BASE_URL + _TIMESERIES

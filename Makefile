@@ -39,7 +39,7 @@ dockerize:  ## Build Docker image
 	@docker build -t carto_code_test .
 
 docker-run: ## Run Docker image in localhost
-	@echo "Service running"
+	@docker run -d -p 5000:5000 -t carto_code_test
 
 lint: ## Check code style
 	@source bin/activate; \

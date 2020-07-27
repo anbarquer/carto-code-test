@@ -21,16 +21,17 @@ def add_filters(request_data: RequestFilter) -> str:
          - geom: if present it'll have a geometry definition in geojson format
     """
     sql_filter: str = 'where ' + _FILTERS.get('range')
+    filters_params: Dict = request_data.copy()  # assure immutability
 
     # PostgreSQL in operator syntax declare the list between parentheses: "where value in ('a', 'b')"
-    if request_data.get('stations') is not None:
-        request_data.update({
+    if filters_params.get('stations') is not None:
+        filters_params.update({
             'stations': str(tuple(request_data.get('stations'))).replace(',)', ')')
         })
 
-    for key, value in request_data.items():
+    for key, value in filters_params.items():
         if key in _FILTERS.keys():
             sql_filter += ' and ' + _FILTERS.get(key)
 
     # Inject the query parameters and return the filter
-    return sql_filter.format(**request_data)
+    return sql_filter.format(**filters_params)

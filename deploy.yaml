@@ -1,0 +1,9 @@
+service: codetest
+blueprint:
+    -   name: health_blueprint
+        module: carto_code_test.api.v1.blueprint.health
+    -   name: station_blueprint
+        module: carto_code_test.api.v1.blueprint.station
+allowed_origins:
+    - http://0.0.0.0:80
+    - http://0.0.0.0:8080

@@ -9,11 +9,13 @@ decli==0.5.1
 flake8==3.8.3
 Flask==1.1.2
 Flask-Cors==3.0.8
+frozendict==1.2
 future==0.18.2
 gunicorn==20.0.4
 idna==2.10
 itsdangerous==1.1.0
 Jinja2==2.11.2
+jsonschema==3.2.0
 MarkupSafe==1.1.1
 mccabe==0.6.1
 more-itertools==8.4.0
@@ -25,8 +27,10 @@ pycodestyle==2.6.0
 pyflakes==2.2.0
 pyparsing==2.4.7
 pyrestcli==0.6.11
+pyrsistent==0.16.0
 pytest==5.4.3
 python-dateutil==2.8.1
+PyYAML==5.3.1
 questionary==1.5.2
 requests==2.24.0
 six==1.15.0
