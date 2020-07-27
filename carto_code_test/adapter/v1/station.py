@@ -14,7 +14,7 @@ class StationAdapter(Adapter):
     def __init__(self):
         super().__init__()
 
-    def get_data(self, query: str, request_data: Dict[str, str]):
+    def get_station_data(self, query: str, request_data: Dict[str, str]):
         try:
             # Exception handling X
             # data validation -
