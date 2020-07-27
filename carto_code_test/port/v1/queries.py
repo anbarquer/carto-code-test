@@ -7,13 +7,13 @@ _BASE_URL: str = 'https://aasuero.carto.com:443/api/v2/sql?q='
 
 # This query retuns some statistical values from a given measure. e.g: co, so2...
 _STATS: str = '''
-    select stations.station_id, {measure}({variable}) as {measure}
+    select distinct measurements.station_id, {measure}(measurements.{variable}) as {measure}
     from aasuero.test_airquality_measurements as measurements
-    join aasuero.test_airquality_stations as stations
-    on measurements.station_id = stations.station_id
-    where measurements.timeinstant between '{date_start}' and '{date_end}'
-    group by stations.station_id
-    order by stations.station_id
+    join aasuero.test_airquality_stations as stations_geom
+    on measurements.station_id = stations_geom.station_id
+    {filters}
+    group by measurements.station_id
+    order by measurements.station_id
 '''
 
 """
@@ -24,15 +24,7 @@ _STATS: str = '''
 """
 _SPATIAL: str = '''
     select station_data.station_id, {measure}, demographics.population
-    from (
-        select distinct measurements.station_id, {measure}(measurements.{variable}) as {measure}
-        from aasuero.test_airquality_measurements as measurements
-        join aasuero.test_airquality_stations as stations
-        on measurements.station_id = stations.station_id
-        where measurements.timeinstant between '{date_start}' and '{date_end}'
-        group by measurements.station_id
-        order by measurements.station_id
-    ) as station_data
+    from (''' + _STATS + ''' ) as station_data
     join aasuero.test_airquality_stations as stations_geom
     on stations_geom.station_id = station_data.station_id
     join aasuero.esp_grid_1km_demographics as demographics
@@ -48,28 +40,18 @@ _SPATIAL: str = '''
     date_trunc: https://www.postgresql.org/docs/12/functions-datetime.html
 """
 _TIMESERIES: str = '''
-    select distinct aggregated.ts, {measure}, measurements.station_id
-    from (
-        select timeseries.ts, {measure}(measurements.{variable}) as {measure}
-        from (
-            select generate_series ('{date_start}'::timestamp, '{date_end}'::timestamp, '1 {interval}'::interval) as ts
-        ) as timeseries
-        left join aasuero.test_airquality_measurements as measurements
-        on date_trunc('{interval}', timeseries.ts) = date_trunc('{interval}', measurements.timeinstant)
-        group by timeseries.ts
-    ) as aggregated
-    left join aasuero.test_airquality_measurements as measurements
-    on date_trunc('{interval}', aggregated.ts) = date_trunc('{interval}', measurements.timeinstant)
+    select extract({interval} from measurements.timeinstant) as ts,
+        measurements.station_id, {measure}(measurements.{variable}) as {measure}
+    from aasuero.test_airquality_measurements as measurements
     join aasuero.test_airquality_stations as stations_geom
     on stations_geom.station_id = measurements.station_id
-    where measurements.timeinstant between '{date_start}' and '{date_end}'
-    order by measurements.station_id, aggregated.ts
+    {filters}
+    group by ts, measurements.station_id
+    order by measurements.station_id, ts
 '''
 
+# Public dictionary with all the required endopoint calls
 QUERIES: Dict[str, str] = {
-    'stats': _BASE_URL + _STATS,
     'spatial': _BASE_URL + _SPATIAL,
     'series': _BASE_URL + _TIMESERIES
 }
-
-q = _BASE_URL + 'select distinct station_id from aasuero.test_airquality_stations where station_id in (\'aq_ciudad_escolar\')'
