@@ -2,7 +2,6 @@
 
 from typing import Dict
 
-# Base CARTO datasets URL
 _BASE_URL: str = 'https://aasuero.carto.com:443/api/v2/sql?q='
 
 # This query retuns some statistical values from a given measure. e.g: co, so2...

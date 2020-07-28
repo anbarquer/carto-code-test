@@ -9,7 +9,6 @@ decli==0.5.1
 flake8==3.8.3
 Flask==1.1.2
 Flask-Cors==3.0.8
-frozendict==1.2
 future==0.18.2
 gunicorn==20.0.4
 idna==2.10
@@ -29,6 +28,8 @@ pyparsing==2.4.7
 pyrestcli==0.6.11
 pyrsistent==0.16.0
 pytest==5.4.3
+pytest-cov==2.10.0
+pytest-pycharm==0.6.0
 python-dateutil==2.8.1
 PyYAML==5.3.1
 questionary==1.5.2
