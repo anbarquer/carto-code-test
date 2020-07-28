@@ -5,7 +5,7 @@ from typing import Dict
 from carto_code_test.port.v1.util.filters import add_station_filters, STATION_FILTERS
 
 
-def test_station_filters():
+def test_station_filters_ok():
     """ Test if the station SQL filters creation is correct """
 
     sql_filter: str = add_station_filters(request_data={}, filters=STATION_FILTERS)

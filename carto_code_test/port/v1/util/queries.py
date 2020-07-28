@@ -41,8 +41,8 @@ _SPATIAL: str = '''
 _TIMESERIES: str = '''
     select extract({interval} from measurements.timeinstant) as ts,
         measurements.station_id, {measure}(measurements.{variable}) as {measure}
-    from aasuero.test_airquality_measurements as measurements
-    join aasuero.test_airquality_stations as stations_geom
+    from aasuero.test_airquality_stations as stations_geom
+    join aasuero.test_airquality_measurements as measurements
     on stations_geom.station_id = measurements.station_id
     {filters}
     group by ts, measurements.station_id

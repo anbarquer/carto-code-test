@@ -6,7 +6,7 @@ from unittest import mock
 import pytest
 
 from carto_code_test.port.v1.station import StationPort
-from carto_code_test.port.v1.util.exception import CARTORequestException
+from carto_code_test.port.v1 import CARTORequestException
 
 
 def test_station_port_spatial_data_ok():

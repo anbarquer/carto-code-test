@@ -6,7 +6,10 @@ from typing import Dict
 
 from requests import Session, Response
 
-from carto_code_test.port.v1.util.exception import CARTORequestException
+
+class CARTORequestException(Exception):
+    """ This exception is raised if any CARTO API request returns an error response """
+    pass
 
 
 class Port(ABC):

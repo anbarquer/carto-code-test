@@ -22,11 +22,9 @@ def add_station_filters(request_data: RequestFilter, filters: Dict[str, str]) ->
          - geom: if present it'll have a geometry definition in geojson format
     """
     sql_filter: str = ''
-    filters_params: Dict = request_data.copy()  # assure immutability
 
-    for key, value in filters_params.items():
+    for key, value in request_data.items():
         if key in filters.keys():
             sql_filter += ' and ' + filters.get(key) if sql_filter else 'where ' + filters.get(key)
 
-    # Inject the query parameters and return the filter
-    return sql_filter.format(**filters_params)
+    return sql_filter.format(**request_data)  # Load req parameters
