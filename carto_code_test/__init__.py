@@ -30,9 +30,3 @@ with open(PATHS['deploy'], 'r') as input_deployment_stream:
         module = importlib.import_module(bp['module'])
         app.register_blueprint(getattr(module, bp['name']),
                                url_prefix='/{prefix}/api'.format(prefix=deployment_data['service']))
-
-
-# Set the request headers and allowed origins to the server response
-@app.after_request
-def set_response_headers(response):
-    return response

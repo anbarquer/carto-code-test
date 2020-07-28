@@ -11,6 +11,7 @@ from carto_code_test.port.v1.util.exception import CARTORequestException
 
 def test_station_port_spatial_data_ok():
     """ The port can retrieve statistics data using a spatial join """
+
     port: StationPort = StationPort()
     params: Dict[str, str] = {
         'date_start': '2016-10-02',
@@ -29,6 +30,7 @@ def test_station_port_spatial_data_ok():
 
 def test_station_port_timeserie_data_ok():
     """ The port can retrieve timeserie data for stations """
+
     port: StationPort = StationPort()
     params: Dict[str, str] = {
         'date_start': '2016-10-02',
@@ -48,6 +50,7 @@ def test_station_port_timeserie_data_ok():
 
 def test_station_port_request_error():
     """ The port instance must throw an exception if the request returns a non 200 status code """
+
     port: StationPort = StationPort()
     params: Dict[str, str] = {
         'date_start': '2016-10-02',

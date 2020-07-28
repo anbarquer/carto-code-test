@@ -6,7 +6,7 @@ from flask import request
 from jsonschema import ValidationError
 
 from carto_code_test.adapter.v1 import Adapter
-from carto_code_test.adapter.v1.util.validators import validate_station_payload
+from carto_code_test.adapter.v1.util.validators import validate_station_payload, DateRangeException
 from carto_code_test.port.v1.util.exception import CARTORequestException
 
 # Data types for the adapter. The DataRow can be either a string or a dictionary the DataResult is
@@ -31,7 +31,8 @@ class StationAdapter(Adapter):
         try:
             data: Dict = validate_station_payload(req=req)
             return True, action(data=data)
-        except (CARTORequestException, ValueError, ValidationError) as err:
+        except (CARTORequestException, ValueError, ValidationError, DateRangeException) as err:
+            # Known exception handling
             return False, {
                 'error': err.args[0]
             }
