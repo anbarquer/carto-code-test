@@ -16,7 +16,7 @@ def get_statistics_data():
             - 200 OK: the request is correct
             - 400 BAD REQUEST: there was a problem either with the request payload or the CARTO API
     """
-    result, data = adapter.get_station_data(query='spatial', req=request)
+    result, data = adapter.get_spatial_data(req=request)
     return jsonify(data), 400 if not result else 200
 
 
@@ -28,5 +28,5 @@ def get_timeserie_data():
             - 200 OK: the request is correct
             - 400 BAD REQUEST: there was a problem either with the request payload or the CARTO API
     """
-    result, data = adapter.get_station_data(query='series', req=request)
+    result, data = adapter.get_timeserie_data(req=request)
     return jsonify(data), 400 if not result else 200

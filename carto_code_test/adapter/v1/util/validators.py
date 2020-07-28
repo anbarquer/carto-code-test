@@ -18,4 +18,10 @@ def validate_station_payload(req: request) -> Dict:
     endpoint, method = request.base_url.rsplit('/', 1).pop(), request.method
     validate(instance=data, schema=SCHEMA.get(endpoint).get(method), format_checker=FormatChecker())
 
+    # PostgreSQL in operator syntax declare the list between parentheses: "where value in ('a', 'b')"
+    if data.get('stations') is not None:
+        data.update({
+            'stations': str(tuple(data.get('stations'))).replace(',)', ')')
+        })
+
     return data

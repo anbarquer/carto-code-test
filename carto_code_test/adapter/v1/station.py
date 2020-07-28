@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from typing import Dict, Tuple, Union, List
+from typing import Dict, Tuple, Union, List, Callable
 
 from flask import request
 from jsonschema import ValidationError
@@ -21,16 +21,23 @@ class StationAdapter(Adapter):
     def __init__(self):
         super().__init__()
 
-    def get_station_data(self, query: str, req: request) -> StationDataResult:
+    @staticmethod
+    def _validate_req(req: request, action: Callable) -> StationDataResult:
         """
             Validates body payload and retrieves data from CARTO API
              - query: stations data related query. defined in /port/v1/util/queries
-             - req: Flask request
+             - action: the method that will receive the request data
         """
         try:
             data: Dict = validate_station_payload(req=req)
-            return True, self._station_interface.get_station_data(query=query, data=data)
+            return True, action(data=data)
         except (CARTORequestException, ValueError, ValidationError) as err:
             return False, {
                 'error': err.args[0]
             }
+
+    def get_spatial_data(self, req: request) -> StationDataResult:
+        return StationAdapter._validate_req(req=req, action=self._station_interface.get_spatial_data)
+
+    def get_timeserie_data(self, req: request) -> StationDataResult:
+        return StationAdapter._validate_req(req=req, action=self._station_interface.get_timeserie_data)
