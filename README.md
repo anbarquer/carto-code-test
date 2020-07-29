@@ -300,7 +300,7 @@ If everything goes as expected you'll see a trace message like this:
 Once you've started the server (either the local development server, the startup script or the
 Docker container) you can test the API with the following example requests:
 
-* Get the min so2 by day from 2016-11-02 to 2016-11-03 for the required stations.
+* Min so2 by day from 2016-11-02 to 2016-11-03 for the required stations.
 
 ```
  curl -XPOST -H "Content-type: application/json" -d '{
@@ -313,7 +313,7 @@ Docker container) you can test the API with the following example requests:
        }' http://0.0.0.0:5000/codetest/api/v1/station/timeserie
 ```
 
-* Get the max pm values and poblation from 2016-10-02 to 2016-11-02 for the required stations.
+* Max pm values and poblation from 2016-10-02 to 2016-11-02 for the required stations.
 
 ```
  curl -XPOST -H "Content-type: application/json" -d '{
@@ -324,6 +324,55 @@ Docker container) you can test the API with the following example requests:
        "stations": ["aq_salvia", "aq_jaen"]
        }' http://0.0.0.0:5000/codetest/api/v1/station/statistics
 ```
+
+* Average co values and poblation from 2016-11-02 to 2016-10-02 for the required stations.
+
+```
+ curl -XPOST -H "Content-type: application/json" -d '{
+       "date_start": "2016-11-02",
+       "date_end": "2016-10-02",
+       "measure": "avg",
+       "variable": "co",
+       "stations": ["aq_camino_del_sur", "aq_nevero", "aq_uam"]
+       }' http://0.0.0.0:5000/codetest/api/v1/station/statistics
+```
+
+* Min pm25 values and poblation from 2016-09-02 to 2016-10-02 for the required stations.
+
+```
+ curl -XPOST -H "Content-type: application/json" -d '{
+       "date_start": "2016-11-02",
+       "date_end": "2016-10-02",
+       "measure": "min",
+       "variable": "pm25",
+       "stations": ["aq_camino_del_sur", "aq_nevero", "aq_uam"]
+       }' http://0.0.0.0:5000/codetest/api/v1/station/statistics
+```
+
+## Authentication
+
+### Authentication
+
+* Using our own auth system:
+
+We can create a database with users and provide endpoints to register, activate and get API tokens.
+When a user request a new account it'll be created in the a table with an inactive state. The system will send an activation email.
+When the user is registered and has its account activated you can request [JWT](https://pythonhosted.org/Flask-JWT/))
+tokens to the auth endpoint and include those tokens in the requests.
+
+* Using CARTO API:
+
+You can use the provided [auth system by CARTO](https://carto.com/developers/auth-api/) to add an auth system.
+
+### API usage billing
+
+If we want to monitor all the API requests by the users we must add a log system that identifies the user and gathers the following
+data:
+
+* Queries per time period: The user can request a lot of queries that return a few bytes.
+* Data returned per time period: The user can make fewer queries that return a lot of data.
+
+Once you've collected and processed all this data you can apply a billing program to the user.
 
 ## License
 
