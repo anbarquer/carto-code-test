@@ -2,17 +2,17 @@
 
 from typing import Dict
 
-from carto_code_test.port.v1.util.filters import add_station_filters, STATION_FILTERS
+from carto_code_test.port.v1.util.filters import add_filters, STATION_FILTERS
 
 
 def test_station_filters_ok():
     """ Test if the station SQL filters creation is correct """
 
-    sql_filter: str = add_station_filters(request_data={}, filters=STATION_FILTERS)
+    sql_filter: str = add_filters(request_data={}, filters=STATION_FILTERS)
     assert sql_filter == ''
 
     filters_data_stations: Dict[str, str] = {'stations': '(\'aq_nevero\')'}
-    sql_filter = add_station_filters(request_data=filters_data_stations, filters=STATION_FILTERS)
+    sql_filter = add_filters(request_data=filters_data_stations, filters=STATION_FILTERS)
     assert sql_filter == 'where measurements.station_id in (\'aq_nevero\')'
 
     filters_data_geom: Dict[str, str] = {
@@ -30,7 +30,7 @@ def test_station_filters_ok():
                 ]
             ]} '''
     }
-    sql_filter = add_station_filters(request_data=filters_data_geom, filters=STATION_FILTERS)
+    sql_filter = add_filters(request_data=filters_data_geom, filters=STATION_FILTERS)
     assert sql_filter == '''where st_contains(st_geomfromtext(st_astext(st_geomfromgeojson('{
             "type": "Polygon",
             "coordinates": [
@@ -52,12 +52,12 @@ def test_station_filters_ok():
         'date_end': '2016-11-02'
     }
 
-    sql_filter = add_station_filters(request_data=filters_data_start, filters=STATION_FILTERS)
+    sql_filter = add_filters(request_data=filters_data_start, filters=STATION_FILTERS)
     assert sql_filter == 'where measurements.timeinstant >= \'2016-10-02\''
 
-    sql_filter = add_station_filters(request_data=filters_data_end, filters=STATION_FILTERS)
+    sql_filter = add_filters(request_data=filters_data_end, filters=STATION_FILTERS)
     assert sql_filter == 'where measurements.timeinstant <= \'2016-11-02\''
-    sql_filter = add_station_filters(request_data=filters_data_range, filters=STATION_FILTERS)
+    sql_filter = add_filters(request_data=filters_data_range, filters=STATION_FILTERS)
     assert sql_filter == \
         'where measurements.timeinstant >= \'2016-10-02\' and measurements.timeinstant <= \'2016-11-02\''
 
@@ -67,7 +67,7 @@ def test_station_filters_ok():
         'stations': '(\'aq_nevero\')'
     }
 
-    sql_filter = add_station_filters(request_data=filters_data_multiple, filters=STATION_FILTERS)
+    sql_filter = add_filters(request_data=filters_data_multiple, filters=STATION_FILTERS)
     assert sql_filter == (
         'where measurements.timeinstant >= \'2016-10-02\' '
         'and measurements.timeinstant <= \'2016-11-02\' and measurements.station_id in (\'aq_nevero\')'

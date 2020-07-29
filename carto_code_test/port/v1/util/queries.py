@@ -39,14 +39,14 @@ _SPATIAL: str = '''
     date_trunc: https://www.postgresql.org/docs/12/functions-datetime.html
 """
 _TIMESERIES: str = '''
-    select extract({interval} from measurements.timeinstant) as ts,
+    select extract({interval} from measurements.timeinstant) as {interval},
         measurements.station_id, {measure}(measurements.{variable}) as {measure}
     from aasuero.test_airquality_stations as stations_geom
     join aasuero.test_airquality_measurements as measurements
     on stations_geom.station_id = measurements.station_id
     {filters}
-    group by ts, measurements.station_id
-    order by measurements.station_id, ts
+    group by {interval}, measurements.station_id
+    order by measurements.station_id, {interval}
 '''
 
 # Public dictionary with all the required endpoint calls

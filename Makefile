@@ -39,7 +39,8 @@ dockerize:  ## Build Docker image
 	@docker build -t carto_code_test .
 
 docker-run: ## Run Docker image in localhost
-	@docker run -d -p 5000:5000 -t carto_code_test
+	source .env; \
+	docker run -d -p ${SERVER_PORT}:${SERVER_PORT} -t carto_code_test; \
 
 lint: ## Check code style
 	@source bin/activate; \

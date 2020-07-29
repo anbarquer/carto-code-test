@@ -15,7 +15,7 @@ STATION_FILTERS: Dict[str, str] = {
 }
 
 
-def add_station_filters(request_data: RequestFilter, filters: Dict[str, str]) -> str:
+def add_filters(request_data: RequestFilter, filters: Dict[str, str]) -> str:
     """
         Create a sql filter using the request data. This filters can be requested with two args:
          - stations: if present it'll have a non empty list with stations identified by station_id column
