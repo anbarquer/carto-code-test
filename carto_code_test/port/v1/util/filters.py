@@ -9,7 +9,7 @@ RequestFilter = Dict[str, Filter]
 # Check geom SRID with "select st_srid(the_geom) from aasuero.test_airquality_stations limit 1" (4326)
 STATION_FILTERS: Dict[str, str] = {
     'date_start': 'measurements.timeinstant >= \'{date_start}\'',
-    'date_end': 'measurements.timeinstant < \'{date_end}\'',
+    'date_end': 'measurements.timeinstant <= \'{date_end}\'',
     'stations': 'measurements.station_id in {stations}',
     'geom': 'st_contains(st_geomfromtext(st_astext(st_geomfromgeojson(\'{geom}\')), 4326), stations_geom.the_geom)'
 }

@@ -56,10 +56,10 @@ def test_station_filters_ok():
     assert sql_filter == 'where measurements.timeinstant >= \'2016-10-02\''
 
     sql_filter = add_station_filters(request_data=filters_data_end, filters=STATION_FILTERS)
-    assert sql_filter == 'where measurements.timeinstant < \'2016-11-02\''
+    assert sql_filter == 'where measurements.timeinstant <= \'2016-11-02\''
     sql_filter = add_station_filters(request_data=filters_data_range, filters=STATION_FILTERS)
     assert sql_filter == \
-        'where measurements.timeinstant >= \'2016-10-02\' and measurements.timeinstant < \'2016-11-02\''
+        'where measurements.timeinstant >= \'2016-10-02\' and measurements.timeinstant <= \'2016-11-02\''
 
     filters_data_multiple: Dict[str, str] = {
         'date_start': '2016-10-02',
@@ -70,5 +70,5 @@ def test_station_filters_ok():
     sql_filter = add_station_filters(request_data=filters_data_multiple, filters=STATION_FILTERS)
     assert sql_filter == (
         'where measurements.timeinstant >= \'2016-10-02\' '
-        'and measurements.timeinstant < \'2016-11-02\' and measurements.station_id in (\'aq_nevero\')'
+        'and measurements.timeinstant <= \'2016-11-02\' and measurements.station_id in (\'aq_nevero\')'
     )
