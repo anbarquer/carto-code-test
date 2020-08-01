@@ -36,7 +36,7 @@ questionary==1.5.2
 requests==2.24.0
 six==1.15.0
 termcolor==1.1.0
-tomlkit==0.5.11
+tomlkit==0.7.0
 ujson==3.0.0
 urllib3==1.25.10
 wcwidth==0.2.5
