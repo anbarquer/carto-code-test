@@ -25,7 +25,7 @@ py==1.9.0
 pycodestyle==2.6.0
 pyflakes==2.2.0
 pyparsing==2.4.7
-pyrestcli==0.6.11
+pyrestcli==0.6.12
 pyrsistent==0.16.0
 pytest==5.4.3
 pytest-cov==2.10.0
