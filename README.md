@@ -3,6 +3,7 @@
 # CARTO Back-end Engineer Technical Test
 
  * Free software: MIT license
+ * Requirements: https://gist.github.com/alasarr/49451c6382c98c84c972a1a2683e739e
 
 ## Features
 
