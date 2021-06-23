@@ -6,7 +6,7 @@ colorama==0.4.3
 commitizen==2.17.8
 coverage==5.5
 decli==0.5.2
-flake8==3.8.3
+flake8==3.9.2
 Flask==1.1.2
 Flask-Cors==3.0.9
 future==0.18.2
@@ -22,8 +22,8 @@ packaging==20.4
 pluggy==0.13.1
 prompt-toolkit==3.0.5
 py>=1.10.0
-pycodestyle==2.6.0
-pyflakes==2.2.0
+pycodestyle==2.7.0
+pyflakes==2.3.1
 pyparsing==2.4.7
 pyrestcli==0.6.12
 pyrsistent==0.17.3
