@@ -6,7 +6,7 @@ colorama==0.4.3
 commitizen==2.17.8
 coverage==5.5
 decli==0.5.2
-flake8==3.8.3
+flake8==3.9.2
 Flask==1.1.2
 Flask-Cors==3.0.9
 future==0.18.2
