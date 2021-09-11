@@ -20,13 +20,13 @@ mccabe==0.6.1
 more-itertools==8.5.0
 packaging==20.4
 pluggy==0.13.1
-prompt-toolkit==3.0.5
+prompt-toolkit==3.0.20
 py>=1.10.0
 pycodestyle==2.7.0
 pyflakes==2.3.1
 pyparsing==2.4.7
 pyrestcli==0.6.12
-pyrsistent==0.17.3
+pyrsistent==0.18.0
 pytest==6.2.4
 pytest-cov==2.10.1
 pytest-pycharm==0.6.0
@@ -34,7 +34,7 @@ python-dateutil==2.8.1
 PyYAML>=5.4
 questionary==1.5.2
 requests==2.25.1
-six==1.15.0
+six==1.16.0
 termcolor==1.1.0
 tomlkit==0.5.3
 ujson==4.0.2
