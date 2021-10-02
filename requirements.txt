@@ -2,7 +2,7 @@ attrs==21.2.0
 certifi==2020.6.20
 chardet==4.0.0
 click==7.1.2
-colorama==0.4.3
+colorama==0.4.4
 commitizen==2.17.8
 coverage==5.5
 decli==0.5.2
