@@ -4,7 +4,7 @@ chardet==4.0.0
 click==7.1.2
 colorama==0.4.4
 commitizen==2.17.8
-coverage==5.5
+coverage==6.1.1
 decli==0.5.2
 flake8==3.9.2
 Flask==1.1.2
@@ -24,7 +24,7 @@ prompt-toolkit==3.0.20
 py>=1.10.0
 pycodestyle==2.7.0
 pyflakes==2.3.1
-pyparsing==2.4.7
+pyparsing==3.0.6
 pyrestcli==0.6.12
 pyrsistent==0.18.0
 pytest==6.2.4
@@ -38,6 +38,6 @@ six==1.16.0
 termcolor==1.1.0
 tomlkit==0.5.3
 ujson==4.2.0
-urllib3==1.26.5
+urllib3==1.26.7
 wcwidth==0.2.5
 Werkzeug==2.0.1
