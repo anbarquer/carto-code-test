@@ -1,5 +1,5 @@
 attrs==21.2.0
-certifi==2020.6.20
+certifi==2021.10.8
 chardet==4.0.0
 click==7.1.2
 colorama==0.4.4
@@ -36,7 +36,7 @@ questionary==1.10.0
 requests==2.26.0
 six==1.16.0
 termcolor==1.1.0
-tomlkit==0.5.3
+tomlkit==0.7.2
 ujson==4.2.0
 urllib3==1.26.7
 wcwidth==0.2.5
