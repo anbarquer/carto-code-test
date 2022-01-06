@@ -8,14 +8,14 @@ coverage==6.1.1
 decli==0.5.2
 flake8==3.9.2
 Flask==1.1.2
-Flask-Cors==3.0.9
+Flask-Cors==3.0.10
 future==0.18.2
 gunicorn==20.1.0
 idna==2.10
 itsdangerous==1.1.0
 Jinja2>=2.11.3
 jsonschema==4.1.2
-MarkupSafe==1.1.1
+MarkupSafe==2.0.1
 mccabe==0.6.1
 more-itertools==8.12.0
 packaging==20.4
@@ -27,7 +27,7 @@ pyflakes==2.3.1
 pyparsing==3.0.6
 pyrestcli==0.6.12
 pyrsistent==0.18.0
-pytest==6.2.4
+pytest==6.2.5
 pytest-cov==2.12.1
 pytest-pycharm==0.6.0
 python-dateutil==2.8.1
