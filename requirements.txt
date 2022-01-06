@@ -8,14 +8,14 @@ coverage==6.1.1
 decli==0.5.2
 flake8==3.9.2
 Flask==1.1.2
-Flask-Cors==3.0.9
+Flask-Cors==3.0.10
 future==0.18.2
 gunicorn==20.1.0
 idna==2.10
 itsdangerous==1.1.0
 Jinja2>=2.11.3
-jsonschema==4.1.2
-MarkupSafe==1.1.1
+jsonschema==4.3.3
+MarkupSafe==2.0.1
 mccabe==0.6.1
 more-itertools==8.12.0
 packaging==20.4
