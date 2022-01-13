@@ -27,7 +27,7 @@ pyflakes==2.3.1
 pyparsing==3.0.6
 pyrestcli==0.6.12
 pyrsistent==0.18.0
-pytest==6.2.4
+pytest==6.2.5
 pytest-cov==2.12.1
 pytest-pycharm==0.6.0
 python-dateutil==2.8.1
