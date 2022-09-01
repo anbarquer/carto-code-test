@@ -22,7 +22,7 @@ packaging==20.4
 pluggy==0.13.1
 prompt-toolkit==3.0.20
 py>=1.10.0
-pycodestyle==2.7.0
+pycodestyle==2.9.1
 pyflakes==2.3.1
 pyparsing==3.0.6
 pyrestcli==0.6.12
